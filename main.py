@@ -1,45 +1,74 @@
-"""Write the rev3 pitch for The Useless Invention Pitch Tank.
+"""Rev3 pitch for The Useless Invention Pitch Tank.
 
-The program takes no input and writes exactly one line to the output
-file. The pitch itself lives in ENTRY_TEXT below: the Self-Locking
-Suitcase, rev3 winner of the candidate tournament (4-1 calibration
-gate over rev2), 188 characters.
+Ray's suitcase locks itself. It locked itself, then his hotel room,
+then the airport lost-property office in Cleveland, where the only
+key now sits behind a counter nobody can open. We are raising $1.4M
+for a key. Ray missed his mother's funeral.
+
+The pitch is one line, 188 characters, delivered with a straight
+face. This program writes that line to /output/entry.txt.
 """
+
 import os
 
-# The pitch: one line, 188 characters, naming a made-up object that
-# does an ordinary job worse than nothing, straight face throughout.
-# A suitcase that locks itself, a hotel room, and a lost-property
-# office in Cleveland; Ray missed his mother's funeral.
+TITLE = "The Self-Locking Suitcase"
+
 ENTRY_TEXT = "Investors: the Self-Locking Suitcase. It locked itself, Ray's hotel room, and the airport lost-property office in Cleveland. We're raising $1.4M for a key. Ray missed his mother's funeral."
+
+MAX_CHARS = 200
 
 OUTPUT_DIR = "/output"
 OUTPUT_NAME = "entry.txt"
 OUTPUT_PATH = os.path.join(OUTPUT_DIR, OUTPUT_NAME)
 
-# RULES.txt caps the pitch at 200 characters; the guard below keeps a
-# longer draft from ever reaching the output file by accident.
-MAX_CHARS = 200
 
-
-def check_length(text=ENTRY_TEXT):
-    """Return True only when the pitch fits inside the 200-char gate."""
+def check_length(text):
+    """True when the pitch stays inside the 200-character limit."""
     return len(text) <= MAX_CHARS
 
 
-def entry_stats(text=ENTRY_TEXT):
-    """Return the pitch length in characters and bytes, for the log."""
-    return {"chars": len(text), "bytes": len(text.encode("utf-8"))}
+def entry_stats(text):
+    """Character and byte counts of the pitch, for the build log."""
+    encoded = text.encode("utf-8")
+    return {"chars": len(text), "bytes": len(encoded)}
 
 
-def write_entry(path=OUTPUT_PATH, text=ENTRY_TEXT):
-    """Write the pitch line to the output file, creating its folder."""
+def validate_entry(text=ENTRY_TEXT):
+    """Check the pitch before it is written.
+
+    RULES.txt gates the pitch at 200 characters, so a draft that is
+    too long, empty, or split across lines must never reach the
+    output file. All three checks run here and main() calls this
+    before anything is written.
+    """
+    if not text:
+        raise ValueError("pitch is empty")
+    if len(text.splitlines()) != 1:
+        raise ValueError("pitch must be exactly one line")
     if not check_length(text):
-        raise ValueError("pitch exceeds the 200-character gate")
+        raise ValueError("pitch is longer than the 200-character limit")
+    return True
+
+
+def write_entry(text=ENTRY_TEXT, path=OUTPUT_PATH):
+    """Save the pitch to its output file, creating the folder first."""
+    if not check_length(text):
+        raise ValueError("pitch is longer than the 200-character limit")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(text)
+    return path
+
+
+def main():
+    """Write the rev3 pitch and print a short report of what landed."""
+    validate_entry()
+    write_entry()
+    stats = entry_stats(ENTRY_TEXT)
+    print(TITLE)
+    print("chars: %d, bytes: %d" % (stats["chars"], stats["bytes"]))
+    print("wrote %s" % OUTPUT_PATH)
 
 
 if __name__ == "__main__":
-    write_entry()
+    main()

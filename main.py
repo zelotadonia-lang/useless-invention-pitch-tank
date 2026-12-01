@@ -1,7 +1,7 @@
 import os
 
-# Entry: one line, 188 chars — The Useless Invention Pitch Tank.
-ENTRY = "Meet the Iron That Folds Clothes: it folds your shirt, your curtains, and your cat, in that order. The cat has filed a complaint. We are raising $800K to teach it linen from living things."
+# Entry: one line, 195 chars — The Useless Invention Pitch Tank.
+ENTRY = "Investors: the Self-Walking Dog Leash. It walks the dog, the mailman, and Mrs. Kowalski's poodle. The poodle now has a restraining order. We're raising $1.1M to teach it a walk from a kidnapping."
 
 os.makedirs("/output", exist_ok=True)
 with open("/output/entry.txt", "w", encoding="utf-8") as f:

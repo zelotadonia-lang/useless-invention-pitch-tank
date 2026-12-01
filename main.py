@@ -1,13 +1,17 @@
-"""Write the rev2 pitch for The Useless Invention Pitch Tank.
+"""Write the rev3 pitch for The Useless Invention Pitch Tank.
 
 The program takes no input and writes exactly one line to the output
-file. The pitch itself lives in ENTRY_TEXT below, unchanged from rev2.
+file. The pitch itself lives in ENTRY_TEXT below: the Self-Locking
+Suitcase, rev3 winner of the candidate tournament (4-1 calibration
+gate over rev2), 188 characters.
 """
 import os
 
-# The pitch: one line, 195 characters, naming a made-up object that
+# The pitch: one line, 188 characters, naming a made-up object that
 # does an ordinary job worse than nothing, straight face throughout.
-ENTRY_TEXT = "Investors: the Self-Walking Dog Leash. It walks the dog, the mailman, and Mrs. Kowalski's poodle. The poodle now has a restraining order. We're raising $1.1M to teach it a walk from a kidnapping."
+# A suitcase that locks itself, a hotel room, and a lost-property
+# office in Cleveland; Ray missed his mother's funeral.
+ENTRY_TEXT = "Investors: the Self-Locking Suitcase. It locked itself, Ray's hotel room, and the airport lost-property office in Cleveland. We're raising $1.4M for a key. Ray missed his mother's funeral."
 
 OUTPUT_DIR = "/output"
 OUTPUT_NAME = "entry.txt"
@@ -21,6 +25,11 @@ MAX_CHARS = 200
 def check_length(text=ENTRY_TEXT):
     """Return True only when the pitch fits inside the 200-char gate."""
     return len(text) <= MAX_CHARS
+
+
+def entry_stats(text=ENTRY_TEXT):
+    """Return the pitch length in characters and bytes, for the log."""
+    return {"chars": len(text), "bytes": len(text.encode("utf-8"))}
 
 
 def write_entry(path=OUTPUT_PATH, text=ENTRY_TEXT):

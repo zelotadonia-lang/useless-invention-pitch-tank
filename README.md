@@ -8,6 +8,8 @@ One line pitching a useless everyday invention: an iron that folds your shirt, y
 
 Rev2 pitches the Self-Walking Dog Leash instead: it walks the dog, the mailman, and Mrs. Kowalski's poodle, and the poodle now has a restraining order.
 
+Rev3 pitches the Self-Locking Suitcase: it locked itself, Ray's hotel room, and the airport lost-property office in Cleveland, and Ray missed his mother's funeral.
+
 ## Run it
 
 ```sh

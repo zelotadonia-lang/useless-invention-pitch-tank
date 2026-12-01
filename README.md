@@ -6,6 +6,8 @@
 
 One line pitching a useless everyday invention: an iron that folds your shirt, your curtains, and your cat, in that order.
 
+Rev2 pitches the Self-Walking Dog Leash instead: it walks the dog, the mailman, and Mrs. Kowalski's poodle, and the poodle now has a restraining order.
+
 ## Run it
 
 ```sh
